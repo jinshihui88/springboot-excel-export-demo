@@ -1,0 +1,36 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: excel-export-demo
+  datasource:
+    url: jdbc:mysql://localhost:3306/excel_export_demo?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  sql:
+    init:
+      mode: always
+      # Windows 下必须显式指定，否则按平台 GBK 读脚本，中文种子数据会乱码
+      encoding: UTF-8
+  jackson:
+    time-zone: Asia/Shanghai
+
+export:
+  # 普通导出最多返回的行数，防止误操作把整表拉到内存
+  max-rows: 10000
+  # 分页导出的默认批大小
+  page-size: 1000
+
+logging:
+  charset:
+    console: UTF-8
